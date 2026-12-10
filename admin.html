@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — High School Math</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header>
+    <h1>High School Math — Admin Portal</h1>
+    <p>Manage paper curation badges, community requests, and directory entries.</p>
+    <div class="controls">
+      <a href=../"index.html">← Back to Public Site</a>
+      <button id="export-state-btn" type="button">Export JSON Backup</button>
+      <label>
+        Import JSON:
+        <input type="file" id="import-state-file" accept=".json" />
+      </label>
+      <button id="reset-state-btn" type="button">Reset Demo Data</button>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-admin-tab="requests">Community Requests</button>
+      <button class="tab-btn" data-admin-tab="curation">Paper Curation</button>
+      <button class="tab-btn" data-admin-tab="directory-admin">Fellowships & Journals</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- REQUESTS MANAGER -->
+    <section id="admin-requests" class="tab-panel active">
+      <h2>Community Requests Queue</h2>
+      <form id="new-request-form" class="card">
+        <h3>Log a New Request</h3>
+        <div class="controls">
+          <input type="text" id="req-author" placeholder="Student / Sender Name" required />
+          <select id="req-type">
+            <option value="Paper Review">Paper Review / Feedback</option>
+            <option value="Add Fellowship/Journal">Suggest Fellowship / Journal</option>
+            <option value="Collaboration">Co-Author / Problem Help</option>
+          </select>
+          <input type="text" id="req-summary" placeholder="Short summary or link..." required />
+          <button type="submit">Add Request</button>
+        </div>
+      </form>
+
+      <div class="controls">
+        <select id="req-status-filter">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Declined">Declined</option>
+        </select>
+      </div>
+      <div id="requests-list" class="grid"></div>
+    </section>
+
+    <!-- PAPER CURATION -->
+    <section id="admin-curation" class="tab-panel">
+      <h2>Zenodo Paper Curation</h2>
+      <p id="curation-status">Loading community records...</p>
+      <div id="curation-list" class="grid"></div>
+    </section>
+
+    <!-- DIRECTORY QUICK ADD -->
+    <section id="admin-directory-admin" class="tab-panel">
+      <h2>Add Fellowship or Publishing Venue</h2>
+      <form id="add-entry-form" class="card">
+        <div class="controls">
+          <select id="entry-category">
+            <option value="freeFellowships">Free Fellowship</option>
+            <option value="paidFellowships">Paid Fellowship</option>
+            <option value="publishingVenues">Publishing Venue</option>
+          </select>
+          <input type="text" id="entry-name" placeholder="Program / Journal Name" required />
+          <input type="number" id="entry-min-age" placeholder="Min Age (e.g. 13)" min="10" max="22" required />
+          <input type="number" id="entry-max-age" placeholder="Max Age (e.g. 18)" min="10" max="22" required />
+          <input type="text" id="entry-age-label" placeholder="Age Label (e.g. Ages 13–18)" required />
+          <input type="url" id="entry-url" placeholder="https://..." required />
+        </div>
+        <div class="controls">
+          <input type="text" id="entry-meta" placeholder="Cost / Type / Region (e.g. Free · International)" required />
+          <input type="text" id="entry-notes" placeholder="Short description & requirements" required />
+          <button type="submit">Save Entry</button>
+        </div>
+      </form>
+      <div id="admin-entries-preview" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
